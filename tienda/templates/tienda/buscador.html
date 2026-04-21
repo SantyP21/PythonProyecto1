@@ -1,0 +1,58 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Tienda | Buscar Producto{% endblock %}
+{% block content_title %}Buscar Producto{% endblock %}
+{% block content_subtitle %}Buscá por nombre (contiene).{% endblock %}
+
+{% block content %}
+  <form method="get" class="mb-4">
+    <div class="input-group input-group-lg">
+      <span class="input-group-text">🔎</span>
+      <input
+        type="text"
+        name="busqueda"
+        class="form-control"
+        placeholder="Ej: notebook, mouse..."
+        value="{{ busqueda }}"
+      />
+      <button class="btn btn-outline-primary" type="submit">Buscar</button>
+    </div>
+  </form>
+
+  {% if busqueda %}
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Resultados para “{{ busqueda }}”</h5>
+
+        {% if productos %}
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in productos %}
+                  <tr>
+                    <td>{{ p.nombre }}</td>
+                    <td>${{ p.precio }}</td>
+                    <td>{{ p.stock }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-body-secondary mb-0">No se encontraron productos.</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="mt-3">
+    <a href="{% url 'tienda:home' %}" class="btn btn-outline-secondary">Volver</a>
+  </div>
+{% endblock %}

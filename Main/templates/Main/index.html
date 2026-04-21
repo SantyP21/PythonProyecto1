@@ -1,0 +1,19 @@
+{% extends "Main/base.html" %}
+
+{% block title  %}
+    Inicio
+{% endblock title %}
+
+{% block content_title %}
+    Blog sobre Python
+{% endblock content_title %}
+
+{% block content %}
+  <div class="container py-5">
+    <div class="d-flex justify-content-center">
+    <a href="{% url 'blog:post_list' %}" class="btn btn-primary btn-lg px-4 shadow-sm">
+      Ingresar
+    </a>
+    </div>
+  </div>
+{% endblock content %}
